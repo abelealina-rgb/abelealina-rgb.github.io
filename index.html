@@ -321,6 +321,86 @@
   .outcome-box .label{ color: var(--teal-deep); }
   .outcome-box p{ color: var(--ink); margin: 0; }
 
+  /* ---------- Figma design process ---------- */
+.fig-step{ margin-bottom: 44px; }
+.fig-head{
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.fig-head .fig-n{
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: var(--teal-deep);
+  color: var(--paper);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+.fig-head h3{
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  margin: 0;
+}
+.fig-desc{ color: var(--ink-soft); margin: 0 0 14px; max-width: 62ch; }
+.fig-img{
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper-dim);
+}
+.fig-img img{ display: block; width: 100%; height: auto; }
+
+/* Slider */
+.slider{ position: relative; }
+.slider-track{
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-dim);
+  scrollbar-width: none;
+}
+.slider-track::-webkit-scrollbar{ display: none; }
+.slide{
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slide img{ display: block; width: 100%; height: auto; }
+.slider-controls{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+.slider-btn{
+  font-family: var(--mono);
+  font-size: 1rem;
+  width: 42px; height: 42px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.slider-btn:hover:not(:disabled){ background: var(--ink); color: var(--paper); }
+.slider-btn:disabled{ opacity: 0.35; cursor: default; }
+.slider-count{
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  min-width: 56px;
+  text-align: center;
+}
   /* ---------- Testimonials ---------- */
   .testimonial-grid{
     display: grid;
@@ -597,22 +677,68 @@
     </a>
   </p>
 </div>
+<div class="cs-block">
+  <div class="label">Design — Figma</div>
+  <!-- 1. Learning journey -->
+  <div class="fig-step">
+    <div class="fig-head"><span class="fig-n">1</span><h3>Learning journey</h3></div>
+    <p class="fig-desc">The steps and planning on what the learner will go through during the module.</p>
+    <figure class="fig-img">
+      <img src="assets/figma/learning-journey.png" alt="Learning journey map showing the learner's path through the module" loading="lazy">
+    </figure>
+  </div>
 
-    <div class="cs-block">
-      <div class="label">Figma design process</div>
-      <div class="embed-frame">
-        <iframe
-          src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/tEi3tX4HBAckFFuEKjJjv4/Learning-and-Development-project?node-id=0-1&t=LAhUAW4zBeKQQfNO-1"
-          allowfullscreen
-          title="Figma design process">
-        </iframe>
+  <!-- 2. Color scheme -->
+  <div class="fig-step">
+    <div class="fig-head"><span class="fig-n">2</span><h3>Color scheme</h3></div>
+    <p class="fig-desc">I researched multiple sources and selected a palette that aligns with my idea and ensures good accessibility.</p>
+    <figure class="fig-img">
+      <img src="assets/figma/color-scheme.png" alt="Color palette used in the learning module" loading="lazy">
+    </figure>
+  </div>
+
+  <!-- 3. Components -->
+  <div class="fig-step">
+    <div class="fig-head"><span class="fig-n">3</span><h3>Components</h3></div>
+    <p class="fig-desc">The reusable UI elements that maintain consistency throughout the module.</p>
+    <figure class="fig-img">
+      <img src="assets/figma/components.png" alt="Reusable UI components designed in Figma" loading="lazy">
+    </figure>
+  </div>
+
+  <!-- 4. Content slider -->
+  <div class="fig-step">
+    <div class="fig-head"><span class="fig-n">4</span><h3>Content</h3></div>
+    <p class="fig-desc">This module is just a small part of a larger learning experience, but it will provide an overview of the main topic.</p>
+
+    <div class="slider" id="contentSlider" role="region" aria-roledescription="carousel" aria-label="Learning module content screens">
+      <div class="slider-track" tabindex="0">
+        <figure class="slide"><img src="assets/figma/content-1.png" alt="Content screen 1: [describe]" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/figma/content-2.png" alt="Content screen 2: [describe]" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/figma/content-3.png" alt="Content screen 3: [describe]" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/figma/content-4.png" alt="Content screen 4: [describe]" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/figma/content-5.png" alt="Content screen 5: [describe]" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/figma/content-6.png" alt="Content screen 6: [describe]" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/figma/content-7.png" alt="Content screen 7: [describe]" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/figma/content-8.png" alt="Content screen 8: [describe]" loading="lazy"></figure>
       </div>
-      <p class="board-caption">
-        Currently working on this prototype in Figma.
-        &nbsp;<a href="https://www.figma.com/design/tEi3tX4HBAckFFuEKjJjv4/Learning-and-Development-project?node-id=0-1&t=LAhUAW4zBeKQQfNO-1" target="_blank" rel="noopener noreferrer">Open Figma in a new tab ↗</a>
-      </p>
+      <div class="slider-controls">
+        <button class="slider-btn" type="button" data-dir="-1" aria-label="Previous screen">←</button>
+        <span class="slider-count" aria-live="polite">1 / 8</span>
+        <button class="slider-btn" type="button" data-dir="1" aria-label="Next screen">→</button>
+      </div>
     </div>
+  </div>
 
+  <!-- 5. Finished module -->
+  <div class="fig-step">
+    <div class="fig-head"><span class="fig-n">5</span><h3>Finished learning module</h3></div>
+    <p class="fig-desc">[What the final result looks like and how it ties back to the problem you set out to solve.]</p>
+    <figure class="fig-img">
+      <img src="assets/figma/finished-module.png" alt="The finished learning module" loading="lazy">
+    </figure>
+  </div>
+</div>
     <div class="outcome-box">
       <div class="label">Outcome</div>
       <p>An onboarding framework and interactive prototype that is designed to reduce unnecessary mentor interruptions during the first 90 days while establishing an "AI-first, mentor-second" troubleshooting mindset.</p>
@@ -629,7 +755,7 @@
       <div class="testimonial">
         <blockquote>Alina picks things up ridiculously fast, makes everyone feel welcome, and just naturally jumps in to fix problems before anyone even asks.</blockquote>
         <div class="t-person">
-          <div class="t-avatar">AB</div>
+          <div class="t-avatar">KB</div>
           <div>
             <div class="t-name">Krista Brisone</div>
             <div class="t-role">HR specialist at Latvian Railways</div>
@@ -639,7 +765,7 @@
       <div class="testimonial">
         <blockquote>I met Alina at the beginning of her career in education and knew right away she would be amazing. She's great with people, not afraid of problematic situations and is a continuous learner in her own life.</blockquote>
         <div class="t-person">
-          <div class="t-avatar">CD</div>
+          <div class="t-avatar">SS</div>
           <div>
             <div class="t-name">Sophie Swash</div>
             <div class="t-role">Owner of language school in Italy</div>
@@ -649,7 +775,7 @@
       <div class="testimonial">
         <blockquote>I have worked alongside Alina for several years and have seen her grow into an exceptional professional. Her ability to connect with people and her commitment to continuous learning make her a valuable asset to any team.</blockquote>
         <div class="t-person">
-          <div class="t-avatar">EF</div>
+          <div class="t-avatar">DAMS</div>
           <div>
             <div class="t-name">David Alan Marshall Stephens</div>
             <div class="t-role">ESL teacher, the Language Project</div>
@@ -756,7 +882,38 @@
   } else {
     revealEls.forEach(el => el.classList.add('in'));
   }
-</script>
+  // Content slider
+(function(){
+  const slider = document.getElementById('contentSlider');
+  if(!slider) return;
+  const track = slider.querySelector('.slider-track');
+  const slides = slider.querySelectorAll('.slide');
+  const prev = slider.querySelector('[data-dir="-1"]');
+  const next = slider.querySelector('[data-dir="1"]');
+  const count = slider.querySelector('.slider-count');
 
+  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  const goTo = i => {
+    const idx = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: idx * track.clientWidth, behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
+  const update = () => {
+    const i = current();
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+  };
+
+  prev.addEventListener('click', () => goTo(current() - 1));
+  next.addEventListener('click', () => goTo(current() + 1));
+  track.addEventListener('scroll', update, { passive: true });
+  track.addEventListener('keydown', e => {
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); goTo(current() - 1); }
+    if(e.key === 'ArrowRight'){ e.preventDefault(); goTo(current() + 1); }
+  });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
 </body>
 </html>
